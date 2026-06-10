@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Vazifalar Menejeri</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#f5f7ff;
+    --card:rgba(255,255,255,.6);
+    --text:#1f2937;
+    --muted:#6b7280;
+    --border:rgba(255,255,255,.4);
+    --primary:#6366f1;
+    --secondary:#8b5cf6;
+    --success:#10b981;
+    --danger:#ef4444;
+    --warning:#f59e0b;
+    --shadow:0 8px 32px rgba(31,38,135,.15);
+}
+
+body.dark{
+    --bg:#0f172a;
+    --card:rgba(15,23,42,.6);
+    --text:#f8fafc;
+    --muted:#94a3b8;
+    --border:rgba(255,255,255,.08);
+    --shadow:0 8px 32px rgba(0,0,0,.4);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:
+    radial-gradient(circle at top left,#7c3aed22,transparent 30%),
+    radial-gradient(circle at bottom right,#2563eb22,transparent 30%),
+    var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    transition:.3s;
+}
+
+.container{
+    max-width:1300px;
+    margin:auto;
+    padding:20px;
+}
+
+.glass{
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    background:var(--card);
+    border:1px solid var(--border);
+    box-shadow:var(--shadow);
+}
+
+header{
+    border-radius:24px;
+    padding:25px;
+    margin-bottom:25px;
+}
+
+.header-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+h1{
+    font-size:2rem;
+    font-weight:800;
+}
+
+.subtitle{
+    color:var(--muted);
+    margin-top:8px;
+}
+
+.theme-btn{
+    border:none;
+    cursor:pointer;
+    padding:12px 18px;
+    border-radius:15px;
+    font-weight:600;
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:white;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:380px 1fr;
+    gap:20px;
+}
+
+.card{
+    border-radius:24px;
+    padding:20px;
+}
+
+.section-title{
+    margin-bottom:18px;
+    font-weight:700;
+}
+
+.form-group{
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-size:.9rem;
+}
+
+input,
+select{
+    width:100%;
+    padding:13px;
+    border-radius:14px;
+    border:1px solid var(--border);
+    background:rgba(255,255,255,.1);
+    color:var(--text);
+    outline:none;
+}
+
+body.dark input,
+body.dark select{
+    background:rgba(255,255,255,.05);
+}
+
+.btn{
+    border:none;
+    cursor:pointer;
+    padding:13px 18px;
+    border-radius:14px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-primary{
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:white;
+    width:100%;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.stat{
+    padding:18px;
+    border-radius:18px;
+    text-align:center;
+}
+
+.stat h2{
+    font-size:1.8rem;
+}
+
+.progress-box{
+    margin-bottom:20px;
+}
+
+.progress{
+    height:12px;
+    border-radius:999px;
+    overflow:hidden;
+    background:rgba(255,255,255,.15);
+}
+
+.progress-fill{
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,#10b981,#22c55e);
+    transition:.4s;
+}
+
+.toolbar{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+.toolbar input,
+.toolbar select{
+    flex:1;
+}
+
+.filter-btn{
+    padding:10px 16px;
+    border:none;
+    cursor:pointer;
+    border-radius:12px;
+    background:rgba(255,255,255,.1);
+    color:var(--text);
+}
+
+.filter-btn.active{
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:white;
+}
+
+.task-list{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.task{
+    border-radius:20px;
+    padding:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:15px;
+    animation:fade .35s ease;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.task-left{
+    display:flex;
+    gap:15px;
+    flex:1;
+}
+
+.checkbox{
+    width:22px;
+    height:22px;
+    margin-top:4px;
+    cursor:pointer;
+}
+
+.task.completed .task-title{
+    text-decoration:line-through;
+    opacity:.6;
+}
+
+.task-title{
+    font-weight:700;
+}
+
+.task-meta{
+    margin-top:8px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+
+.badge{
+    padding:5px 10px;
+    border-radius:999px;
+    font-size:.75rem;
+}
+
+.low{background:#22c55e22;color:#22c55e;}
+.medium{background:#f59e0b22;color:#f59e0b;}
+.high{background:#ef444422;color:#ef4444;}
+
+.task-actions{
+    display:flex;
+    gap:8px;
+}
+
+.icon-btn{
+    border:none;
+    width:40px;
+    height:40px;
+    border-radius:12px;
+    cursor:pointer;
+    color:white;
+}
+
+.edit{
+    background:#3b82f6;
+}
+
+.delete{
+    background:#ef4444;
+}
+
+.footer-actions{
+    display:flex;
+    gap:10px;
+    margin-top:20px;
+    flex-wrap:wrap;
+}
+
+.secondary{
+    background:rgba(255,255,255,.15);
+    color:var(--text);
+}
+
+.empty{
+    text-align:center;
+    padding:40px;
+    color:var(--muted);
+}
+
+.warning{
+    color:var(--danger);
+    font-size:.85rem;
+    margin-top:6px;
+}
+
+@media(max-width:900px){
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<header class="glass">
+    <div class="header-top">
+        <div>
+            <h1>📋 Premium Vazifalar Menejeri</h1>
+            <p class="subtitle">Professional To-Do List Web Application</p>
+        </div>
+
+        <button class="theme-btn" id="themeToggle">
+            🌙 Dark Mode
+        </button>
+    </div>
+</header>
+
+<div class="grid">
+
+<!-- FORM -->
+<div class="glass card">
+
+<h3 class="section-title">➕ Yangi Vazifa</h3>
+
+<form id="taskForm">
+
+<div class="form-group">
+<label>Vazifa nomi</label>
+<input type="text" id="taskInput" required>
+</div>
+
+<div class="form-group">
+<label>Muddat</label>
+<input type="datetime-local" id="deadline">
+</div>
+
+<div class="form-group">
+<label>Muhimlik darajasi</label>
+<select id="priority">
+<option value="Past">Past</option>
+<option value="O'rta">O'rta</option>
+<option value="Yuqori">Yuqori</option>
+</select>
+</div>
+
+<button class="btn btn-primary">
+Saqlash
+</button>
+
+</form>
+
+<div class="footer-actions">
+<button class="btn secondary" id="exportBtn">
+⬇ JSON Eksport
+</button>
+
+<button class="btn secondary" id="importBtn">
+⬆ JSON Import
+</button>
+
+<input type="file" id="fileInput" hidden accept=".json">
+</div>
+
+</div>
+
+<!-- RIGHT -->
+<div>
+
+<div class="stats">
+
+<div class="glass stat">
+<p>Jami</p>
+<h2 id="totalTasks">0</h2>
+</div>
+
+<div class="glass stat">
+<p>Bajarilgan</p>
+<h2 id="completedTasks">0</h2>
+</div>
+
+<div class="glass stat">
+<p>Qolgan</p>
+<h2 id="remainingTasks">0</h2>
+</div>
+
+</div>
+
+<div class="glass card progress-box">
+<h3>Bajarilish Jarayoni</h3>
+
+<div class="progress">
+<div class="progress-fill" id="progressFill"></div>
+</div>
+
+<p id="progressText" style="margin-top:10px;">0%</p>
+</div>
+
+<div class="glass card">
+
+<div class="toolbar">
+
+<input
+type="text"
+id="search"
+placeholder="🔍 Vazifani qidirish">
+
+<select id="sort">
+<option value="date">Sana bo'yicha</option>
+<option value="priority">Muhimlik bo'yicha</option>
+</select>
+
+</div>
+
+<div class="toolbar">
+
+<button class="filter-btn active" data-filter="all">
+Hammasi
+</button>
+
+<button class="filter-btn" data-filter="active">
+Faol
+</button>
+
+<button class="filter-btn" data-filter="completed">
+Bajarilgan
+</button>
+
+</div>
+
+<div id="taskList" class="task-list"></div>
+
+<div class="footer-actions">
+<button class="btn secondary" id="clearCompleted">
+🗑 Bajarilganlarni tozalash
+</button>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+/*
+=================================
+PREMIUM TODO APP
+Vanilla JS + LocalStorage
+=================================
+*/
+
+class TodoApp {
+
+    constructor(){
+        this.tasks =
+            JSON.parse(
+                localStorage.getItem("tasks")
+            ) || [];
+
+        this.filter = "all";
+
+        this.init();
+    }
+
+    init(){
+        this.cache();
+        this.events();
+        this.render();
+        this.loadTheme();
+    }
+
+    cache(){
+        this.taskForm = document.getElementById("taskForm");
+        this.taskInput = document.getElementById("taskInput");
+        this.deadline = document.getElementById("deadline");
+        this.priority = document.getElementById("priority");
+        this.taskList = document.getElementById("taskList");
+        this.search = document.getElementById("search");
+        this.sort = document.getElementById("sort");
+    }
+
+    save(){
+        localStorage.setItem(
+            "tasks",
+            JSON.stringify(this.tasks)
+        );
+    }
+
+    events(){
+
+        this.taskForm.addEventListener("submit",(e)=>{
+            e.preventDefault();
+
+            try{
+
+                const text =
+                    this.taskInput.value.trim();
+
+                if(!text) return;
+
+                this.tasks.push({
+                    id:Date.now(),
+                    text,
+                    completed:false,
+                    deadline:this.deadline.value,
+                    priority:this.priority.value,
+                    createdAt:new Date().toISOString()
+                });
+
+                this.taskForm.reset();
+
+                this.save();
+                this.render();
+
+            }catch(error){
+                alert("Xatolik yuz berdi.");
+                console.error(error);
+            }
+        });
+
+        document
+        .querySelectorAll(".filter-btn")
+        .forEach(btn=>{
+            btn.addEventListener("click",()=>{
+
+                document
+                .querySelectorAll(".filter-btn")
+                .forEach(b=>b.classList.remove("active"));
+
+                btn.classList.add("active");
+
+                this.filter =
+                btn.dataset.filter;
+
+                this.render();
+            });
+        });
+
+        this.search.addEventListener(
+            "input",
+            ()=>this.render()
+        );
+
+        this.sort.addEventListener(
+            "change",
+            ()=>this.render()
+        );
+
+        document
+        .getElementById("themeToggle")
+        .addEventListener(
+            "click",
+            ()=>this.toggleTheme()
+        );
+
+        document
+        .getElementById("clearCompleted")
+        .addEventListener(
+            "click",
+            ()=>{
+                this.tasks=
+                this.tasks.filter(
+                    t=>!t.completed
+                );
+
+                this.save();
+                this.render();
+            }
+        );
+
+        document
+        .getElementById("exportBtn")
+        .addEventListener(
+            "click",
+            ()=>this.exportJSON()
+        );
+
+        document
+        .getElementById("importBtn")
+        .addEventListener(
+            "click",
+            ()=>document
+            .getElementById("fileInput")
+            .click()
+        );
+
+        document
+        .getElementById("fileInput")
+        .addEventListener(
+            "change",
+            (e)=>this.importJSON(e)
+        );
+    }
+
+    render(){
+
+        let data=[...this.tasks];
+
+        const keyword =
+        this.search.value.toLowerCase();
+
+        data=data.filter(task =>
+            task.text
+            .toLowerCase()
+            .includes(keyword)
+        );
+
+        if(this.filter==="active")
+            data=data.filter(
+                t=>!t.completed
+            );
+
+        if(this.filter==="completed")
+            data=data.filter(
+                t=>t.completed
+            );
+
+        if(this.sort.value==="priority"){
+
+            const rank={
+                "Yuqori":3,
+                "O'rta":2,
+                "Past":1
+            };
+
+            data.sort(
+                (a,b)=>
+                rank[b.priority]
+                -rank[a.priority]
+            );
+
+        }else{
+
+            data.sort(
+                (a,b)=>
+                new Date(a.createdAt)
+                -
+                new Date(b.createdAt)
+            );
+        }
+
+        if(!data.length){
+
+            this.taskList.innerHTML=
+            `
+            <div class="empty">
+            Vazifalar topilmadi
+            </div>
+            `;
+
+        }else{
+
+            this.taskList.innerHTML=
+            data.map(task=>{
+
+                const deadlineWarning =
+                this.isDeadlineNear(task);
+
+                return `
+                <div class="task glass ${task.completed?'completed':''}">
+
+                <div class="task-left">
+
+                <input
+                class="checkbox"
+                type="checkbox"
+                ${task.completed?'checked':''}
+                onchange="app.toggle(${task.id})">
+
+                <div>
+
+                <div class="task-title">
+                ${task.text}
+                </div>
+
+                <div class="task-meta">
+
+                <span class="badge ${
+                    task.priority==="Yuqori"
+                    ?'high'
+                    :
+                    task.priority==="O\'rta"
+                    ?'medium'
+                    :'low'
+                }">
+                ${task.priority}
+                </span>
+
+                ${
+                    task.deadline
+                    ?
+                    `<span class="badge">
+                    📅 ${new Date(task.deadline).toLocaleString()}
+                    </span>`
+                    :
+                    ''
+                }
+
+                </div>
+
+                ${
+                    deadlineWarning
+                    ?
+                    `<div class="warning">
+                    ⚠ Muddat yaqinlashmoqda
+                    </div>`
+                    :
+                    ''
+                }
+
+                </div>
+                </div>
+
+                <div class="task-actions">
+
+                <button
+                class="icon-btn edit"
+                onclick="app.edit(${task.id})">
+                ✏
+                </button>
+
+                <button
+                class="icon-btn delete"
+                onclick="app.remove(${task.id})">
+                🗑
+                </button>
+
+                </div>
+
+                </div>
+                `;
+            }).join("");
+        }
+
+        this.updateStats();
+    }
+
+    toggle(id){
+
+        const task =
+        this.tasks.find(
+            t=>t.id===id
+        );
+
+        task.completed=
+        !task.completed;
+
+        this.save();
+        this.render();
+    }
+
+    remove(id){
+
+        if(!confirm("Vazifa o'chirilsinmi?"))
+            return;
+
+        this.tasks=
+        this.tasks.filter(
+            t=>t.id!==id
+        );
+
+        this.save();
+        this.render();
+    }
+
+    edit(id){
+
+        const task =
+        this.tasks.find(
+            t=>t.id===id
+        );
+
+        const text =
+        prompt(
+            "Yangi nom:",
+            task.text
+        );
+
+        if(text){
+            task.text=text;
+            this.save();
+            this.render();
+        }
+    }
+
+    updateStats(){
+
+        const total =
+        this.tasks.length;
+
+        const completed =
+        this.tasks.filter(
+            t=>t.completed
+        ).length;
+
+        const remaining =
+        total-completed;
+
+        document.getElementById(
+            "totalTasks"
+        ).textContent=total;
+
+        document.getElementById(
+            "completedTasks"
+        ).textContent=completed;
+
+        document.getElementById(
+            "remainingTasks"
+        ).textContent=remaining;
+
+        const percent=
+        total
+        ?
+        Math.round(
+            completed/total*100
+        )
+        :
+        0;
+
+        document.getElementById(
+            "progressFill"
+        ).style.width=
+        percent+"%";
+
+        document.getElementById(
+            "progressText"
+        ).textContent=
+        percent+"% bajarildi";
+    }
+
+    isDeadlineNear(task){
+
+        if(!task.deadline ||
+           task.completed)
+            return false;
+
+        const diff=
+        new Date(task.deadline)
+        -
+        new Date();
+
+        return diff>0 &&
+        diff<(24*60*60*1000);
+    }
+
+    exportJSON(){
+
+        const blob=
+        new Blob(
+            [
+                JSON.stringify(
+                    this.tasks,
+                    null,
+                    2
+                )
+            ],
+            {
+                type:
+                "application/json"
+            }
+        );
+
+        const a=
+        document.createElement("a");
+
+        a.href=
+        URL.createObjectURL(blob);
+
+        a.download=
+        "vazifalar.json";
+
+        a.click();
+    }
+
+    importJSON(event){
+
+        const file =
+        event.target.files[0];
+
+        if(!file) return;
+
+        const reader=
+        new FileReader();
+
+        reader.onload=(e)=>{
+
+            try{
+
+                const data=
+                JSON.parse(
+                    e.target.result
+                );
+
+                if(
+                    Array.isArray(data)
+                ){
+                    this.tasks=data;
+                    this.save();
+                    this.render();
+                    alert(
+                    "Import muvaffaqiyatli!"
+                    );
+                }
+
+            }catch{
+                alert(
+                "JSON fayl noto'g'ri."
+                );
+            }
+        };
+
+        reader.readAsText(file);
+    }
+
+    toggleTheme(){
+
+        document.body
+        .classList.toggle("dark");
+
+        localStorage.setItem(
+            "theme",
+            document.body
+            .classList.contains("dark")
+            ?
+            "dark"
+            :
+            "light"
+        );
+
+        this.loadTheme();
+    }
+
+    loadTheme(){
+
+        const theme=
+        localStorage.getItem(
+            "theme"
+        );
+
+        if(theme==="dark")
+            document.body
+            .classList.add("dark");
+
+        const btn=
+        document.getElementById(
+            "themeToggle"
+        );
+
+        btn.textContent=
+        document.body
+        .classList.contains("dark")
+        ?
+        "☀ Light Mode"
+        :
+        "🌙 Dark Mode";
+    }
+
+}
+
+const app = new TodoApp();
+</script>
+
+</body>
+</html>
